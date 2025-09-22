@@ -1,0 +1,138 @@
+:root{
+  --red:#da251d;     /* cờ VN */
+  --yellow:#ffde00;  /* sao vàng */
+  --leaf:#1faa59;    /* lá chuối */
+  --night:#0f172a;
+  --card:#111827;
+  --line:#1f2937;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; padding:0;
+  font-family:"Be Vietnam Pro",system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(255,222,0,0.15), transparent 60%),
+              radial-gradient(900px 600px at -10% 90%, rgba(31,170,89,0.15), transparent 60%),
+              var(--night);
+  color:var(--text);
+}
+
+/* Subtle flag ribbon */
+.bg-accent{
+  position:fixed; inset:0;
+  background:
+    linear-gradient(135deg, rgba(218,37,29,.12) 0%, transparent 30%),
+    linear-gradient(315deg, rgba(255,222,0,.08) 0%, transparent 40%);
+  pointer-events:none; z-index:-1;
+}
+
+.site-header{
+  max-width:1100px; margin:28px auto 8px; padding:0 16px;
+}
+.brand{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.flag{font-size:28px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.title{
+  font-weight:800; font-size:28px; letter-spacing:.3px;
+  background: linear-gradient(90deg, var(--yellow), #ffd166, #fff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow: 0 0 18px rgba(255,222,0,.12);
+}
+.ann-tag{
+  padding:4px 8px; font-weight:700; border-radius:10px;
+  background: linear-gradient(90deg, var(--leaf), #65d190);
+  color:#08341b; box-shadow:0 6px 24px rgba(0,0,0,.25);
+}
+.tagline{margin:6px 0 0; color:var(--muted)}
+
+.container{max-width:1100px; margin:22px auto 40px; padding:0 16px}
+.grid-two{display:grid; gap:18px}
+@media(min-width:960px){ .grid-two{grid-template-columns:1fr 1fr} }
+
+.card{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:18px; padding:18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.28);
+}
+h2{margin:0 0 6px}
+.sub{color:var(--muted); margin:0 0 14px}
+
+.upload-zone{display:flex; flex-direction:column; gap:12px}
+#file-input{width:100%}
+#btn-predict{
+  border:0; padding:10px 16px; border-radius:12px; cursor:pointer;
+  background:linear-gradient(90deg, var(--red), #ff6b6b);
+  color:white; font-weight:800; letter-spacing:.3px;
+  box-shadow:0 8px 20px rgba(218,37,29,.3);
+}
+#btn-predict:active{transform:translateY(1px)}
+.preview img{
+  max-width:100%; border-radius:14px; border:1px solid #334155;
+}
+
+.result-card.hidden{display:none}
+.result-card{margin-top:14px; border-radius:14px; border:1px dashed #334155; padding:14px}
+.pred-row{display:flex; align-items:center; gap:12px}
+.pred-label{
+  font-size:20px; font-weight:800;
+  background:linear-gradient(90deg, #ffd166, #fff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.pred-conf{color:var(--muted); font-weight:700}
+.top3{margin:8px 0 0 18px}
+.top3 li{margin:2px 0}
+
+/* Webcam */
+.webcam-wrap{
+  position:relative; width:100%; aspect-ratio:16/9;
+  background: #0b1220; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+}
+video{width:100%; height:100%; object-fit:cover; display:block}
+.live-badge{
+  position:absolute; top:10px; left:10px;
+  background:linear-gradient(90deg, var(--red), #ff6b6b);
+  color:#fff; font-weight:800; padding:6px 10px; border-radius:999px; font-size:12px;
+  box-shadow:0 8px 20px rgba(218,37,29,.35);
+}
+.live-pred{
+  position:absolute; bottom:10px; left:10px; right:10px;
+  display:flex; gap:10px; align-items:center;
+}
+.chip{
+  background:linear-gradient(90deg, var(--yellow), #ffe585);
+  color:#3a2a00; font-weight:900; padding:6px 12px; border-radius:999px;
+  min-width:80px; text-align:center;
+  box-shadow:0 8px 18px rgba(255,222,0,.25);
+}
+.bar-wrap{flex:1; height:10px; background:#0b1220; border:1px solid #243244; border-radius:999px; overflow:hidden}
+.bar{height:100%; width:0%; background:linear-gradient(90deg, var(--leaf), #65d190)}
+
+.controls{display:flex; align-items:center; gap:10px; margin-top:12px}
+.btn{
+  border:1px solid #1f2937; background:#14223a; color:#e2e8f0;
+  border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer;
+}
+.btn[disabled]{opacity:.6; cursor:not-allowed}
+.btn.primary{
+  background: linear-gradient(90deg, var(--leaf), #7ee2a8);
+  color:#062c19; border-color:transparent; font-weight:900;
+  box-shadow:0 8px 20px rgba(31,170,89,.28);
+}
+.hint{color:var(--muted); font-size:14px}
+.hint.box{
+  border:1px dashed #334155; border-radius:12px; padding:10px 14px; margin-top:12px;
+}
+
+/* Footer motif */
+.site-footer{max-width:1100px; margin:10px auto 30px; padding:0 16px; text-align:center; color:var(--muted)}
+.motif{
+  height:10px; margin:0 auto 10px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,222,0,.8) 0 10px, rgba(218,37,29,.85) 10px 20px),
+    linear-gradient(90deg, rgba(31,170,89,.65), rgba(31,170,89,.65));
+  border-radius:12px;
+}
+
+.hidden{display:none}
